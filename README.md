@@ -11,8 +11,10 @@ Group stocks into "stockpiles", see how each group did over the day and week, an
 Only these need you. Everything else is done.
 
 1. **Turn on Pages.** Open [Settings → Pages](https://github.com/mikalmorello/stockpile/settings/pages). Under **Build and deployment**, set **Source** to **GitHub Actions**. There is no Save button; the choice stays selected.
-2. **Merge.** Open [the comparison](https://github.com/mikalmorello/stockpile/compare/main...claude/revive-stockpile), click **Create pull request**, wait for the **build** check to turn green, then click **Merge pull request**.
+2. **Say OK to merging** `claude/revive-stockpile` into `main`. The merge is then done for you, with no pull request to review. It deploys the site.
 3. **Check the site.** In [Actions](https://github.com/mikalmorello/stockpile/actions), **Deploy to GitHub Pages** should finish green. Then open <https://mikalmorello.github.io/stockpile/>, log in with any username and password, and you should see three stockpiles.
+
+**Way back:** the [`pre-ai`](https://github.com/mikalmorello/stockpile/tree/pre-ai) branch holds the code as it was on `main` before these changes.
 
 ## External services and cost
 
