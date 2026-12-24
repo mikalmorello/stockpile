@@ -16,7 +16,7 @@ body {
 
 body {
   //
-  background: url("/media/triangle-background.svg") right top no-repeat, linear-gradient($body-dark, $body-light);
+  background: url("../../media/triangle-background.svg") right top no-repeat, linear-gradient($body-dark, $body-light);
   background-size: contain, cover;
   background-repeat: no-repeat;
   color: $text-dark;

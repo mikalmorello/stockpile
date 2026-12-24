@@ -15,7 +15,7 @@ function Header() {
       <header className={styles.header}>
         <div className={styles.branding}>
           <Link to={"/"}>
-            <img className={styles.branding__image} src="/media/branding.svg" alt="" />
+            <img className={styles.branding__image} src={`${process.env.PUBLIC_URL}/media/branding.svg`} alt="" />
             Stockpile
           </Link>
         </div>
@@ -42,7 +42,7 @@ function Header() {
     return (
       <header className={styles.header}>
         <h1 className={styles.branding}>
-          <img className={styles.branding__image} src="/media/branding.svg" alt="" />
+          <img className={styles.branding__image} src={`${process.env.PUBLIC_URL}/media/branding.svg`} alt="" />
           Stockpile
         </h1>
       </header>
