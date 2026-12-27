@@ -18,6 +18,7 @@ function Header() {
             <img className={styles.branding__image} src={`${process.env.PUBLIC_URL}/media/branding.svg`} alt="" />
             Stockpile
           </Link>
+          <span className={styles.beta}>Beta</span>
         </div>
         <nav className={styles.nav}>
           <Link to="/" className={styles.nav_link}>
@@ -44,6 +45,7 @@ function Header() {
         <h1 className={styles.branding}>
           <img className={styles.branding__image} src={`${process.env.PUBLIC_URL}/media/branding.svg`} alt="" />
           Stockpile
+          <span className={styles.beta}>Beta</span>
         </h1>
       </header>
     );
