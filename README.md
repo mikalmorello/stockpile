@@ -1,70 +1,63 @@
-# Getting Started with Create React App
+# Stockpile
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Group stocks into "stockpiles", see how each group did over the day and week, and browse other users' picks.
 
-## Available Scripts
+![Stockpile home screen with sample data](docs/screenshot.png)
 
-In the project directory, you can run:
+**All data in this demo is sample data.** Prices are generated, users are made up, and nothing calls a stock API. Log in with any username and password. Changes are saved in your browser only (clear the site's storage to reset).
 
-### `yarn start`
+## Owner to-do
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Only these need you. Everything else is done.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+1. **Turn on Pages.** Open [Settings → Pages](https://github.com/mikalmorello/stockpile/settings/pages). Under **Build and deployment**, set **Source** to **GitHub Actions**. There is no Save button; the choice stays selected.
+2. **Say OK to merging** `claude/revive-stockpile` into `main`. The merge is then done for you, with no pull request to review. It deploys the site.
+3. **Check the site.** In [Actions](https://github.com/mikalmorello/stockpile/actions), **Deploy to GitHub Pages** should finish green. Then open <https://mikalmorello.github.io/stockpile/>, log in with any username and password, and you should see three stockpiles.
 
-### `yarn test`
+**Way back:** the [`pre-ai`](https://github.com/mikalmorello/stockpile/tree/pre-ai) branch holds the code as it was on `main` before these changes.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## External services and cost
 
-### `yarn build`
+Checked on 24 December 2026. In a full browser walkthrough of the production build (served locally), requests went only to the local server, `fonts.googleapis.com` and `fonts.gstatic.com`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Service | Used for | Does the demo call it? | Can it cost money? |
+|---|---|---|---|
+| GitHub Pages | Hosting | Serves the demo once deployed | No for this public repo on GitHub Free; 100 GB/month soft bandwidth limit ([limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), [plans](https://docs.github.com/en/get-started/learning-about-github/githubs-products)) |
+| GitHub Actions | Build and deploy | No (runs on push and pull request) | No: standard runners are free on public repos ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)) |
+| Google Fonts | Sora and Roboto Slab | **Yes**, in each visitor's browser | No: free to use, no key or account ([FAQ](https://developers.google.com/fonts/faq)). Google receives the visitor's IP address |
+| Alpha Vantage | Stock prices (original backend) | No | Not from the demo: no key, no calls. A real backend would need a paid plan for the endpoint it uses, from about $49.99/month (**unverified**: third-party [pricing](https://github.com/xryl009/alpha-vantage-pricing-tiers) and [endpoint](https://docs.airbyte.com/integrations/sources/alpha-vantage) sources) |
+| Nasdaq Trader | Symbol list (original backend, from a saved file) | No | Not from the demo. Current terms **unverified** ([file description](https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs)) |
+| Yarn/npm registry | Downloading packages at build time | No | No account or key is used; terms **unverified** |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+There is no analytics service, hosted database or other CDN. The original backend used a local SQLite file. Its README names `thestockpile.app` as an eventual domain; the demo does not use it, and whether it is registered or hosting anything is **unverified**.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The cost sources are official pages read through web search excerpts (the pages themselves were blocked from the build environment), except where marked.
 
-### `yarn eject`
+## Run it
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Needs Node 16 (see `.nvmrc`; `react-scripts` 4 does not run on newer versions) and Yarn.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+yarn install
+yarn start   # http://localhost:3000
+yarn build
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Use Yarn: `package-lock.json` is out of date.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## How the demo works
 
-## Learn More
+With `REACT_APP_STOCKPILE_API_URL` unset, `src/demo/mockApi.js` answers the app's `/api/...` requests using `src/demo/data.js`. Set the variable to use a real backend instead.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Deploy
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Pushing to `main` deploys to GitHub Pages at `/stockpile/`. See the Owner to-do above for first-time setup.
 
-### Code Splitting
+## The original backend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+[stockpile-api](https://github.com/mikalmorello/stockpile-api) is a Django REST app with JWT login and SQLite. It used:
 
-### Analyzing the Bundle Size
+- [Alpha Vantage](https://www.alphavantage.co/) `TIME_SERIES_DAILY_ADJUSTED` for daily prices (needs an API key)
+- Nasdaq Trader's [`nasdaqlisted.txt`](https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs) for the symbol list (free)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `yarn build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Built with React, React Router and Sass modules as a CSCI E-33a project (2021).

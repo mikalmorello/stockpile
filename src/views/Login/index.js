@@ -44,6 +44,7 @@ const Login = () => {
                 Login
               </button>
             </div>
+            {!process.env.REACT_APP_STOCKPILE_API_URL && <p>Demo with sample data: any username and password works.</p>}
           </form>
         ) : (
           <div className={styles.logout}>

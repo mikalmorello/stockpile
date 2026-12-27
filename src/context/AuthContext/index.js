@@ -20,7 +20,7 @@ export const AuthProvider = ({ children }) => {
   // Login User
   let loginUser = async (e) => {
     e.preventDefault();
-    let response = await fetch(`http://127.0.0.1:8000/api/token/`, {
+    let response = await fetch(`${REACT_APP_STOCKPILE_API_URL || ""}/api/token/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -43,6 +43,12 @@ export const AuthProvider = ({ children }) => {
 
   // Refresh token
   let updateToken = async () => {
+    // Nothing to refresh when logged out (otherwise /register redirects to /login)
+    if (!authTokens) {
+      setLoading(false);
+      return;
+    }
+
     // API token endpoint
     let ApiUrl = `${REACT_APP_STOCKPILE_API_URL}/api/token/refresh/`;
 
