@@ -1,19 +1,19 @@
 // Dependencies
 import React from "react";
-import jwt_decode from "jwt-decode";
+import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
 
 // Create auth context
 const AuthContext = React.createContext();
 
 // Environment variables
-const { REACT_APP_STOCKPILE_API_URL } = process.env;
+const { REACT_APP_STOCKPILE_API_URL } = import.meta.env;
 
 // Setup auth provider
 export const AuthProvider = ({ children }) => {
   // Set local state
   const [authTokens, setAuthTokens] = React.useState(() => (localStorage.getItem("authTokens") ? JSON.parse(localStorage.getItem("authTokens")) : null)),
-    [user, setUser] = React.useState(() => (localStorage.getItem("authTokens") ? jwt_decode(localStorage.getItem("authTokens")) : null)),
+    [user, setUser] = React.useState(() => (localStorage.getItem("authTokens") ? jwtDecode(localStorage.getItem("authTokens")) : null)),
     [loading, setLoading] = React.useState(true),
     navigate = useNavigate();
 
@@ -31,7 +31,7 @@ export const AuthProvider = ({ children }) => {
     if (response.status === 200) {
       setAuthTokens(data);
       // Decode user data from JWT token
-      setUser(jwt_decode(data.access));
+      setUser(jwtDecode(data.access));
       // Set authorization token in local storage
       localStorage.setItem("authTokens", JSON.stringify(data));
       // Redirect user to the homepage
@@ -65,7 +65,7 @@ export const AuthProvider = ({ children }) => {
         // Set auth token
         setAuthTokens(data);
         // Decode user data from JWT token
-        setUser(jwt_decode(data.access));
+        setUser(jwtDecode(data.access));
         // Set authorization token in local storage
         localStorage.setItem("authTokens", JSON.stringify(data));
       })
