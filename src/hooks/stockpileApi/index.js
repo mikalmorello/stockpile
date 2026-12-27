@@ -1,5 +1,5 @@
 // Environment variables
-const { REACT_APP_STOCKPILE_API_URL } = process.env;
+const { REACT_APP_STOCKPILE_API_URL } = import.meta.env;
 
 // Stockpile API functions
 const stockpileAPI = {

@@ -1,6 +1,6 @@
 // Import SVG Files
-import Edit from "./Edit.js";
-import Stack from "./Stack.js";
+import Edit from "./Edit.jsx";
+import Stack from "./Stack.jsx";
 
 // Create SVG collection
 const Svg = {

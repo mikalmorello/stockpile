@@ -1,6 +1,6 @@
 // Dependencies
 import React from "react";
-import WindowedSelect from "react-windowed-select";
+import windowedSelect from "react-windowed-select";
 import symbolApi from "../../hooks/symbolApi";
 import { createFilter } from "react-windowed-select";
 import AuthContext from "../../context/AuthContext";
@@ -9,8 +9,11 @@ import { useNavigate } from "react-router-dom";
 // Styles
 import styles from "./StockpileAdd.module.scss";
 
+// The package is CommonJS, so its default export can arrive wrapped
+const WindowedSelect = windowedSelect.default ?? windowedSelect;
+
 // Environment variables
-const { REACT_APP_STOCKPILE_API_URL } = process.env;
+const { REACT_APP_STOCKPILE_API_URL } = import.meta.env;
 
 function StockpileAdd() {
   // State
