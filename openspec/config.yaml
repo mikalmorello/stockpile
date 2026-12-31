@@ -1,0 +1,7 @@
+schema: spec-driven
+
+context: |
+  Stockpile: group stocks into lists and see how each did; browse other users' picks.
+  The public demo uses made-up data only. React and Vite, deployed to GitHub Pages.
+  Follow the shared standards in mikalmorello/standards.
+  Design, illustration and writing are made by people. Never change the owner's name or branding without approval.
