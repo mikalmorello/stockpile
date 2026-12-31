@@ -15,6 +15,7 @@ import Login from "../../views/Login";
 import Register from "../../views/Register";
 import Missing from "../../views/Missing";
 import Header from "../../components/Header";
+import DemoBanner from "../../components/DemoBanner";
 import PrivateRoute from "../../utils/PrivateRoute";
 import { AuthProvider } from "../../context/AuthContext";
 
@@ -25,6 +26,7 @@ function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AuthProvider>
+        <DemoBanner />
         <Header />
         <Routes>
           <Route path="/register" element={<Register />} />
