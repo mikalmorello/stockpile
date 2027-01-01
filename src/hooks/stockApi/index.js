@@ -1,11 +1,10 @@
-// Environment variables
-const { REACT_APP_STOCKPILE_API_URL } = import.meta.env;
+import LIVE_DATA_URL from "../../utils/liveDataUrl";
 
 // Stock API functions
 const stockApi = {
   getStock: function (stockSymbol, setStock) {
     // API url
-    let apiUrl = `${REACT_APP_STOCKPILE_API_URL}/api/stocks/${stockSymbol}`;
+    let apiUrl = `${LIVE_DATA_URL}/api/stocks/${stockSymbol}`;
 
     // Get a stock
     fetch(apiUrl)

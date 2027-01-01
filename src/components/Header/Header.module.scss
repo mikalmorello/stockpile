@@ -32,6 +32,11 @@
   }
 }
 
+// Gone once the site runs on live data
+:global(html[data-mode="live"]) .beta {
+  display: none;
+}
+
 .beta {
   font-size: 0.65rem;
   letter-spacing: 0.08em;

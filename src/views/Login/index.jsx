@@ -2,10 +2,11 @@
 import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 import AuthContext from "../../context/AuthContext";
+import LIVE_DATA_URL from "../../utils/liveDataUrl";
 import styles from "./Login.module.scss";
 
 // On mock data any login works, so the form comes filled in
-const DEMO_LOGIN = import.meta.env.REACT_APP_STOCKPILE_API_URL ? "" : "demo";
+const DEMO_LOGIN = LIVE_DATA_URL ? "" : "demo";
 
 const Login = () => {
   // Set State

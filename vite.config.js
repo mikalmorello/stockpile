@@ -24,7 +24,5 @@ function githubPagesFiles() {
 
 export default defineConfig({
   base,
-  // REACT_APP_STOCKPILE_API_URL points the app at a real backend
-  envPrefix: ['VITE_', 'REACT_APP_'],
   plugins: [react(), githubPagesFiles()],
 })

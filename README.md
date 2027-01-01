@@ -39,7 +39,10 @@ npm run build
 
 ## How the demo works
 
-With `REACT_APP_STOCKPILE_API_URL` unset, `src/demo/mockApi.js` answers the app's `/api/...` requests using `src/demo/data.js`. Set the variable to use a real backend instead.
+One switch, `LIVE_DATA_URL` in `public/data-mode.js`, chooses mock or live data.
+
+- **Empty (now):** `src/demo/mockApi.js` answers the app's `/api/...` requests using `src/demo/data.js`, with a "Beta mode: mock data" banner, the Beta tag and a filled-in login.
+- **A backend's address:** the app uses it, and the banner, Beta tag and filled-in login go away.
 
 ## Deploy
 
@@ -58,7 +61,7 @@ For live mode on your own machine only:
 
 1. Run [stockpile-api](https://github.com/mikalmorello/stockpile-api) with your own Alpha Vantage key, switched from `TIME_SERIES_DAILY_ADJUSTED` to `TIME_SERIES_DAILY`, and with a new Django secret key (the committed one is public).
 2. Fetch prices once a day and store them, to stay within 25 requests.
-3. Build this app with `REACT_APP_STOCKPILE_API_URL` set to the backend's address.
+3. Set `LIVE_DATA_URL` in `public/data-mode.js` to the backend's address and build.
 
 A public version also needs the backend hosted and a data licence. Both can cost money.
 

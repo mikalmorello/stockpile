@@ -2,12 +2,10 @@
 import React from "react";
 import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
+import LIVE_DATA_URL from "../../utils/liveDataUrl";
 
 // Create auth context
 const AuthContext = React.createContext();
-
-// Environment variables
-const { REACT_APP_STOCKPILE_API_URL } = import.meta.env;
 
 // Setup auth provider
 export const AuthProvider = ({ children }) => {
@@ -20,7 +18,7 @@ export const AuthProvider = ({ children }) => {
   // Login User
   let loginUser = async (e) => {
     e.preventDefault();
-    let response = await fetch(`${REACT_APP_STOCKPILE_API_URL || ""}/api/token/`, {
+    let response = await fetch(`${LIVE_DATA_URL}/api/token/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -50,7 +48,7 @@ export const AuthProvider = ({ children }) => {
     }
 
     // API token endpoint
-    let ApiUrl = `${REACT_APP_STOCKPILE_API_URL}/api/token/refresh/`;
+    let ApiUrl = `${LIVE_DATA_URL}/api/token/refresh/`;
 
     // Get API token
     fetch(ApiUrl, {
