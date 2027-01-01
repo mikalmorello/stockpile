@@ -4,6 +4,9 @@ import { Link } from "react-router-dom";
 import AuthContext from "../../context/AuthContext";
 import styles from "./Login.module.scss";
 
+// On mock data any login works, so the form comes filled in
+const DEMO_LOGIN = import.meta.env.REACT_APP_STOCKPILE_API_URL ? "" : "demo";
+
 const Login = () => {
   // Set State
   let { user, loginUser, logoutUser } = useContext(AuthContext);
@@ -31,20 +34,19 @@ const Login = () => {
               <label className={styles.label} htmlFor="username">
                 Username
               </label>
-              <input className={styles.input} type="text" id="username" name="username" autoComplete="on" required />
+              <input className={styles.input} type="text" id="username" name="username" autoComplete="on" defaultValue={DEMO_LOGIN} required />
             </div>
             <div className={styles.input_group}>
               <label className={styles.label} htmlFor="password">
                 Password
               </label>
-              <input className={styles.input} type="password" id="password" name="password" autoComplete="on" required />
+              <input className={styles.input} type="password" id="password" name="password" autoComplete="on" defaultValue={DEMO_LOGIN} required />
             </div>
             <div className={styles.button_group}>
               <button className={styles.button} type="submit">
                 Login
               </button>
             </div>
-            {!import.meta.env.REACT_APP_STOCKPILE_API_URL && <p>Demo with sample data: any username and password works.</p>}
           </form>
         ) : (
           <div className={styles.logout}>
