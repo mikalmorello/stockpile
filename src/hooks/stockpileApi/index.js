@@ -1,11 +1,10 @@
-// Environment variables
-const { REACT_APP_STOCKPILE_API_URL } = import.meta.env;
+import LIVE_DATA_URL from "../../utils/liveDataUrl";
 
 // Stockpile API functions
 const stockpileAPI = {
   getStockpiles: function (setStockpiles, authTokens) {
     // API url
-    let apiUrl = `${REACT_APP_STOCKPILE_API_URL}/api/stockpiles`;
+    let apiUrl = `${LIVE_DATA_URL}/api/stockpiles`;
 
     // Get all the stockpiles
     fetch(apiUrl, {
@@ -26,7 +25,7 @@ const stockpileAPI = {
   },
   getUserStockpiles: function (setStockpiles, authTokens) {
     // API url
-    let apiUrl = `${REACT_APP_STOCKPILE_API_URL}/api/stockpiles/user`;
+    let apiUrl = `${LIVE_DATA_URL}/api/stockpiles/user`;
 
     // Get all the users stockpiles
     fetch(apiUrl, {
@@ -47,7 +46,7 @@ const stockpileAPI = {
   },
   getStockpile: function (stockpileId, setStockpile, authTokens) {
     // API url
-    let apiUrl = `${REACT_APP_STOCKPILE_API_URL}/api/stockpiles/${stockpileId}`;
+    let apiUrl = `${LIVE_DATA_URL}/api/stockpiles/${stockpileId}`;
 
     // Get a stockpile
     fetch(apiUrl, {
@@ -68,7 +67,7 @@ const stockpileAPI = {
   },
   deleteStockpile: function (stockpileId, authTokens) {
     // API url
-    let apiUrl = `${REACT_APP_STOCKPILE_API_URL}/api/stockpiles/${stockpileId}`;
+    let apiUrl = `${LIVE_DATA_URL}/api/stockpiles/${stockpileId}`;
 
     // Delete a stockpile
     return fetch(apiUrl, {

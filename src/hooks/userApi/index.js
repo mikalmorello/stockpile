@@ -1,11 +1,10 @@
-// Environment variables
-const { REACT_APP_STOCKPILE_API_URL } = import.meta.env;
+import LIVE_DATA_URL from "../../utils/liveDataUrl";
 
 // User API functions
 const userApi = {
   getUsers: function (setUsers, authTokens) {
     // API url
-    let apiUrl = `${REACT_APP_STOCKPILE_API_URL}/api/users`;
+    let apiUrl = `${LIVE_DATA_URL}/api/users`;
 
     // Get all users
     fetch(apiUrl, {
@@ -26,7 +25,7 @@ const userApi = {
   },
   getUser: function (userId, setUser, authTokens) {
     // API url
-    let apiUrl = `${REACT_APP_STOCKPILE_API_URL}/api/users/${userId}`;
+    let apiUrl = `${LIVE_DATA_URL}/api/users/${userId}`;
 
     // Get user
     fetch(apiUrl, {
@@ -49,7 +48,7 @@ const userApi = {
     console.log("REGISTRATION");
     console.log(submission);
     // API url
-    let apiUrl = `${REACT_APP_STOCKPILE_API_URL}/api/register`;
+    let apiUrl = `${LIVE_DATA_URL}/api/register`;
 
     // Create FormData object
     let formData = new FormData();
@@ -73,7 +72,7 @@ const userApi = {
   },
   getToken: function (submission) {
     // API url
-    let apiUrl = `${REACT_APP_STOCKPILE_API_URL}/api/token`;
+    let apiUrl = `${LIVE_DATA_URL}/api/token`;
 
     // Create FormData object
     let formData = new FormData();

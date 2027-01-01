@@ -8,12 +8,10 @@ import { useNavigate } from "react-router-dom";
 
 // Styles
 import styles from "./StockpileAdd.module.scss";
+import LIVE_DATA_URL from "../../utils/liveDataUrl";
 
 // The package is CommonJS, so its default export can arrive wrapped
 const WindowedSelect = windowedSelect.default ?? windowedSelect;
-
-// Environment variables
-const { REACT_APP_STOCKPILE_API_URL } = import.meta.env;
 
 function StockpileAdd() {
   // State
@@ -81,7 +79,7 @@ function StockpileAdd() {
     e.preventDefault();
 
     // Create API
-    return fetch(`${REACT_APP_STOCKPILE_API_URL}/api/stockpiles/create`, {
+    return fetch(`${LIVE_DATA_URL}/api/stockpiles/create`, {
       method: "POST",
       headers: {
         Authorization: "Bearer " + String(authTokens.access),
