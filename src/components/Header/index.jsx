@@ -33,6 +33,9 @@ function Header() {
           <Link to="/profile" className={styles.nav_link}>
             Profile
           </Link>
+          <button type="button" className={styles.nav_link} data-contact-open>
+            Contact
+          </button>
           <button onClick={logoutUser} className={styles.nav_link}>
             Logout
           </button>
@@ -47,6 +50,11 @@ function Header() {
           Stockpile
           <span className={styles.beta}>Beta</span>
         </h1>
+        <nav className={styles.nav}>
+          <button type="button" className={styles.nav_link} data-contact-open>
+            Contact
+          </button>
+        </nav>
       </header>
     );
   }

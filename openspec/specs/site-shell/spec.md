@@ -26,3 +26,10 @@ The site SHALL be built on pull requests, and deployed to GitHub Pages on every 
 #### Scenario: Failing build
 - **WHEN** the build fails on `main`
 - **THEN** the site already online stays as it was
+
+### Requirement: Contact form
+The site SHALL have a Contact link that opens the shared form (`public/contact-form.js`, kept the same on every site). Messages go through Formspree, and the inbox address SHALL NOT be in the code.
+
+#### Scenario: Message not sent
+- **WHEN** Formspree cannot be reached or refuses the message
+- **THEN** the visitor is asked to try again, and what they wrote is kept
