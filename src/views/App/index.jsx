@@ -43,7 +43,6 @@ function App() {
           </Route>
           <Route path="*" element={<Missing />} />
         </Routes>
-        <contact-form popup="" site="Stockpile" form-id="maejkvjz"></contact-form>
       </AuthProvider>
     </BrowserRouter>
   );
