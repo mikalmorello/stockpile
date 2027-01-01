@@ -23,7 +23,7 @@ Checked on 24 December 2026. In a full browser walkthrough of the production bui
 | Nasdaq Trader | Symbol list (original backend, from a saved file) | No | Not from the demo. Current terms **unverified** ([file description](https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs)) |
 | npm registry | Downloading packages at build time | No | No account or key is used; terms **unverified** |
 
-There is no analytics service, hosted database or other CDN. The original backend used a local SQLite file. Its README names `thestockpile.app` as an eventual domain; the demo does not use it, and whether it is registered or hosting anything is **unverified**.
+Google Analytics (free) counts visits, from `public/analytics.js`. There is no hosted database or other CDN. The original backend used a local SQLite file. Its README names `thestockpile.app` as an eventual domain; the demo does not use it, and whether it is registered or hosting anything is **unverified**.
 
 The cost sources are official pages read through web search excerpts (the pages themselves were blocked from the build environment), except where marked.
 
