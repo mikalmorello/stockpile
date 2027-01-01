@@ -27,3 +27,10 @@ body {
 a {
   color: $text-dark;
 }
+
+contact-form {
+  font-family: $sora;
+  --contact-accent: #{$accent};
+  --contact-surface: #{$content-primary};
+  --contact-text: #{$text-dark};
+}
